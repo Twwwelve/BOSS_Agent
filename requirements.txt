@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+langchain
+langchain-deepseek
+langgraph
+langgraph-checkpoint-sqlite
+playwright
+pydantic
+pypdf
+pypdfium2
+python-multipart
+pillow
+keyring
+winotify
+httpx
+pytest
