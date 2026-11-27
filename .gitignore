@@ -1,9 +1,29 @@
+# Local environment and business data
 .venv/
-data/
-work/
+/data/
+/work/
+/.acl-recovery/
+/docs/local-reference/
+.env
+.env.*
+!.env.example
+
+# Python caches and test reports
 __pycache__/
 .pytest_cache/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Frontend dependencies and generated output
 node_modules/
 frontend/dist/
-*.pyc
-.env
+*.tsbuildinfo
+
+# Local editor / OS files
+.idea/
+.DS_Store
+Thumbs.db

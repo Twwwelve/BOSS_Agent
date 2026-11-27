@@ -12,7 +12,7 @@ if not exist "frontend\dist\index.html" (
 )
 echo BOSS Agent: http://127.0.0.1:8765
 echo Keep this window running. Ctrl+C stops the local server.
-echo REAL sending is DISABLED. MOCK demo mode only.
+echo Real single-job and batch sending require confirmation in the workbench.
 set BOSS_AGENT_NOTIFICATIONS=1
-".venv\Scripts\python.exe" -m uvicorn backend.main:app --host 127.0.0.1 --port 8765
+".venv\Scripts\python.exe" -m uvicorn backend.api.main:app --host 127.0.0.1 --port 8765
 pause

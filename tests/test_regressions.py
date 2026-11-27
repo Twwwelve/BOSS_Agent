@@ -1,7 +1,7 @@
 import pytest
 from tests.test_engine import setup_task
-from backend.adapters import MockAdapter, TransientFailure
-from backend.workflow import Engine
+from backend.integrations.adapters import MockAdapter, TransientFailure
+from backend.agent.workflow import Engine
 
 
 def test_stop_wins_over_last_failure(tmp_path, monkeypatch):
@@ -19,7 +19,7 @@ def test_stop_wins_over_last_failure(tmp_path, monkeypatch):
 
 
 def test_graph_does_not_persist_provider_secret(tmp_path,monkeypatch):
-    from backend.ai import Analyzer
+    from backend.integrations.ai import Analyzer
     s,t,d,e=setup_task(tmp_path)
     marker='FAKE_SECRET_FOR_TEST_ONLY_ABC123'
     def fail(*args,**kwargs):raise ValueError(marker)

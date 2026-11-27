@@ -9,6 +9,7 @@ if (-not (Test-Path -LiteralPath '.venv\Scripts\python.exe')) {
 }
 & '.\.venv\Scripts\python.exe' -m pip install -r requirements.lock.txt
 if ($LASTEXITCODE -ne 0) { throw 'Python dependency installation failed' }
+# Normal Edge + the unpacked extension is the default. No automated browser download.
 Push-Location frontend
 try {
     npm.cmd ci --cache ../work/npm-cache

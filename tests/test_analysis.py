@@ -1,7 +1,7 @@
 import pytest
-from backend.ai import Analyzer
-from backend.storage import Store
-from backend.models import TaskConfig
+from backend.integrations.ai import Analyzer
+from backend.persistence.storage import Store
+from backend.domain.models import TaskConfig
 
 
 @pytest.mark.parametrize('degree,minimum,salary,skills,expected',[
@@ -46,7 +46,7 @@ def test_demo_message_baseline(tmp_path,message,kind):
 
 
 def test_deepseek_evidence_must_exist(tmp_path,monkeypatch):
-    from backend.models import Assessment
+    from backend.domain.models import Assessment
     a=Analyzer(Store(tmp_path),'deepseek')
     monkeypatch.setattr(a,'structured',lambda *args:Assessment(grade='高度匹配',reason='bad',evidence=[{'jd_quote':'幻觉','profile_quote':'幻觉'}]))
     with pytest.raises(ValueError,match='原文'):

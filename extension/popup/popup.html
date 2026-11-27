@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOSS 岗位连接器</title><link rel="stylesheet" href="popup.css"></head>
+<body><header><strong>BOSS 岗位连接器</strong><span id="version" aria-label="扩展版本">…</span></header>
+<label for="target" class="target-label">读取数量<input id="target" type="number" min="1" max="200" value="50" required></label>
+<button id="capture" class="primary">读取岗位和 JD</button>
+<button id="stop" hidden>停止读取</button>
+<button id="retry" hidden>重试上次回传</button>
+<p id="status" role="status">正在连接…</p>
+
+<details id="pairing"><summary>连接工作台</summary><button id="authorize">授权 BOSS 页面访问</button><form id="pair-form"><label for="code">工作台配对码</label><input id="code" type="password" autocomplete="off" placeholder="粘贴配对码" required><button type="submit">连接</button></form></details>
+<a href="http://127.0.0.1:8765" target="_blank" rel="noreferrer">打开工作台 ↗</a>
+<script type="module" src="popup.js"></script></body></html>

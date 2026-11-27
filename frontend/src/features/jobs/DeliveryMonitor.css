@@ -1,0 +1,65 @@
+.monitor-dashboard { display:grid; gap:20px; }
+.monitor-dashboard .monitor-heading { padding:0 0 4px; }
+.monitor-metrics { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; }
+.monitor-metric { display:flex; flex-direction:column; gap:12px; text-align:left; padding:20px; color:#193c31; background:#fff; border:1px solid #dce6df; border-radius:12px; cursor:pointer; min-width:0; }
+.monitor-metric:hover, .monitor-metric[aria-pressed="true"] { border-color:#2b795a; background:#f0f7f2; }
+.monitor-metric-label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; font-weight:600; }
+.monitor-metric-label > span { color:#80958a; }
+.monitor-metric > strong { font-size:34px; line-height:40px; font-weight:700; font-variant-numeric:tabular-nums; }
+.monitor-metric > span:last-child { font-size:14px; line-height:20px; color:#657b70; }
+.monitor-metric.green { background:#e9f3ec; border-color:#bfd9c8; }
+.monitor-metric.green > strong { color:#216b4d; }
+.monitor-metric.blue > strong { color:#35668f; }
+.monitor-metric.amber > strong { color:#a16b25; }
+.monitor-charts { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:20px; }
+.monitor-widget { min-width:0; background:#fff; border:1px solid #dce6df; border-radius:12px; overflow:hidden; }
+.monitor-widget > header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px 12px; }
+.monitor-widget h3 { font-size:18px; line-height:26px; margin:0; color:#193c31; }
+.monitor-widget > header > span { color:#657b70; font-size:14px; }
+.monitor-range { display:flex; gap:4px; padding:3px; border-radius:8px; background:#f0f4f1; }
+.monitor-range button { border:0; background:none; border-radius:6px; padding:5px 12px; color:#62786c; font:inherit; cursor:pointer; }
+.monitor-range button[aria-pressed="true"] { color:#1f674b; background:#fff; box-shadow:0 1px 3px #193c3110; font-weight:600; }
+.monitor-chart-legend { display:flex; gap:20px; padding:4px 24px; color:#657b70; font-size:14px; }
+.monitor-chart-legend > span { display:flex; align-items:center; gap:8px; }
+.monitor-chart-legend i { width:10px; height:10px; border-radius:3px; background:#347859; }
+.monitor-chart-legend > span:nth-child(2) i { background:#c7d8ce; }
+.monitor-bar-chart { display:flex; gap:18px; height:210px; margin:16px 24px 20px; border-bottom:1px solid #e4ece6; }
+.monitor-bar-column { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; }
+.monitor-bar-value { height:22px; line-height:22px; color:#416251; font-size:14px; }
+.monitor-bar-track { width:100%; flex:1; display:flex; align-items:flex-end; justify-content:center; background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#eef3ef calc(25% - 1px),#eef3ef 25%); }
+.monitor-bar-stack { display:flex; flex-direction:column; width:65%; max-width:44px; min-height:0; overflow:hidden; border-radius:5px 5px 0 0; }
+.monitor-bar-stack > span { display:block; min-height:0; }
+.monitor-bar-stack .success { background:#347859; }
+.monitor-bar-stack .other { background:#c7d8ce; }
+.monitor-bar-date { height:26px; line-height:26px; white-space:nowrap; font-size:14px; color:#657b70; }
+.monitor-bar-chart.monthly { gap:4px; }
+.monitor-bar-chart.monthly .monitor-bar-stack { width:85%; }
+.monitor-bar-chart.monthly .monitor-bar-date { font-size:13px; }
+.monitor-chart-note { padding:0 24px 16px; color:#657b70; font-size:14px; }
+.monitor-rates { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:12px 24px 24px; }
+.monitor-rates > div { display:flex; flex-direction:column; gap:8px; }
+.monitor-rates strong { font-size:30px; line-height:38px; color:#235b44; font-variant-numeric:tabular-nums; }
+.monitor-rates span { color:#657b70; font-size:14px; }
+.monitor-stage { display:grid; grid-template-columns:62px minmax(0,1fr) 30px; gap:12px; align-items:center; margin:0 24px 16px; font-size:14px; }
+.monitor-stage > div { height:8px; border-radius:5px; background:#edf3ef; overflow:hidden; }
+.monitor-stage > div > span { display:block; background:#6a9b7e; height:100%; border-radius:5px; }
+.monitor-stage > strong { text-align:right; }
+.monitor-sync-backlog { display:flex; gap:10px; align-items:center; margin:20px 24px; padding:10px 14px; width:calc(100% - 48px); border:0; background:#f2f6f3; color:#526d5f; border-radius:7px; cursor:pointer; font:inherit; }
+.monitor-sync-backlog > span { margin-left:auto; }
+.monitor-priority-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.monitor-priority-list > button { display:flex; align-items:center; text-align:left; gap:12px; padding:16px 24px; border:0; border-top:1px solid #e8eee9; background:#fff; cursor:pointer; color:#193c31; font:inherit; min-width:0; }
+.monitor-priority-list > button:hover { background:#f5f8f5; }
+.monitor-priority-list > button > div { display:flex; flex-direction:column; gap:5px; min-width:0; flex:1; }
+.monitor-priority-list strong { font-size:14px; }
+.monitor-priority-list button > div > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#657b70; font-size:14px; }
+.monitor-priority-list time { font-size:14px; color:#657b70; white-space:nowrap; }
+.monitor-priority-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.monitor-priority-dot.reply { background:#398361; }
+.monitor-priority-dot.warning { background:#b88139; }
+.monitor-quiet { padding:22px 24px; color:#657b70; font-size:14px; }
+.monitor-details > header { padding-bottom:16px; }
+.monitor-details > header input { width:240px; min-width:0; height:40px; padding:8px 12px; border:1px solid #dce6df; border-radius:7px; background:#f9fbf9; font:inherit; }
+.monitor-details .jobs-tabs { overflow-x:auto; white-space:nowrap; }
+@media(max-width:1250px) { .monitor-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); } .monitor-priority-list { grid-template-columns:1fr; } }
+@media(max-width:950px) { .monitor-charts { grid-template-columns:1fr; } }
+@media(max-width:600px) { .monitor-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .monitor-metric { padding:16px; gap:8px; } .monitor-metric > strong { font-size:30px; } .monitor-widget > header { padding:16px; } .monitor-details > header { flex-wrap:wrap; } .monitor-details > header input { width:100%; } .monitor-priority-list > button { padding:16px; flex-wrap:wrap; } .monitor-bar-chart { gap:10px; margin-left:16px; margin-right:16px; } }

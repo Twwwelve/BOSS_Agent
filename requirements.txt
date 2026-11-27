@@ -10,6 +10,8 @@ pypdf
 pypdfium2
 python-multipart
 pillow
+rapidocr>=3.10,<3.11
+onnxruntime>=1.31,<2
 keyring
 winotify
 httpx

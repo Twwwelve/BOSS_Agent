@@ -1,10 +1,10 @@
 import time
 from datetime import datetime, timezone, timedelta
 import pytest
-from backend.storage import Store, QuotaReached
-from backend.models import TaskConfig
-from backend.adapters import fixture_jobs, MockAdapter, TransientFailure, UncertainResult
-from backend.workflow import Engine
+from backend.persistence.storage import Store, QuotaReached
+from backend.domain.models import TaskConfig
+from backend.integrations.adapters import fixture_jobs, MockAdapter, TransientFailure, UncertainResult
+from backend.agent.workflow import Engine
 
 
 def setup_task(tmp_path, fault='none', ident='t1', limit=3, daily_limit=10):
@@ -113,7 +113,7 @@ def test_pause_finishes_current_action_only(tmp_path):
         def send(self,a):
             super().send(a)
             s.task_status(t['id'],'pausing')
-    from backend.workflow import PauseRequested
+    from backend.agent.workflow import PauseRequested
     with pytest.raises(PauseRequested): e.deliver(t,d,PausingAdapter(s,t))
     assert [a['status'] for a in s.actions(d['id'])]==['CONFIRMED','PENDING','PENDING']
 
