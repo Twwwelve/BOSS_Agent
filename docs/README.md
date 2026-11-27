@@ -12,6 +12,7 @@
 | [使用指南](USAGE.md) | MOCK 演示、真实岗位采集、匹配、单岗/批量投递及恢复 |
 | [Edge 扩展](../extension/README.md) | 安装、配对、权限、执行与回执 |
 | [代码结构](STRUCTURE.md) | 分层职责、迁移表与兼容入口 |
+| [GitHub 发布流程](GITHUB_PUBLISH.md) | 下次可复用的项目整理、凭据检查、授权与发布步骤 |
 | [实现记录](IMPLEMENTATION.md) | 开发过程中的实现状态与阶段变更 |
 
 ## 功能专题
